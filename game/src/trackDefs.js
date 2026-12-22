@@ -1,0 +1,57 @@
+// The three courses. Points are [x, z, height, half-width]; the start line sits at the first point.
+// Features are placed by fraction of the lap ("at", 0..1) and side offset ("lat", right is positive).
+export const TRACKS = [
+  {
+    id: 'meadow',
+    name: 'Patchwork Meadow',
+    note: 'Wide sweepers, one tempting gap in the pins',
+    mood: 'day',
+    points: [
+      [-50, -118, 0, 10], [10, -120, 0, 10], [70, -112, 1, 9.5], [122, -78, 4, 9], [134, -18, 7, 9], [100, 28, 7, 9],
+      [48, 24, 4, 8.5], [16, 58, 2, 8.5], [34, 108, 2, 8.5], [4, 148, 4, 9], [-62, 148, 7, 9], [-104, 104, 8, 9],
+      [-84, 48, 6, 8.5], [-112, 0, 3, 8.5], [-146, -44, 1, 9], [-118, -100, 0, 9.5],
+    ],
+    cuts: [{ from: 0.503, to: 0.703, half: 4.2, via: [[-4, 116, 4], [-52, 104, 6]] }],
+    zips: [{ at: 0.13, lat: -4 }, { at: 0.36, lat: 4 }, { at: 0.905, lat: 0 }],
+    ramps: [{ at: 0.245, lat: 0, half: 5, rise: 1.9 }],
+    boxes: [0.042, 0.41, 0.6, 0.83],
+    looseRows: [{ at: 0.18, lat: 4 }, { at: 0.31, lat: -4 }, { at: 0.55, lat: 3 }, { at: 0.76, lat: -3 }, { at: 0.95, lat: 5 }],
+    rollers: [{ at: 0.785, period: 5 }],
+  },
+  {
+    id: 'velvet',
+    name: 'Midnight Velvet',
+    note: 'Lantern-lit hairpins under a pearl-button moon',
+    mood: 'night',
+    points: [
+      [0, -130, 0, 9.5], [56, -132, 0, 9], [104, -112, 2, 8.5], [116, -66, 5, 8.5], [78, -40, 8, 8.5], [26, -52, 9, 8.5],
+      [-6, -20, 9, 8.5], [28, 14, 8, 8.5], [88, 16, 6, 8.5], [132, 46, 4, 8.5], [118, 100, 2, 8.5], [62, 112, 2, 9],
+      [6, 90, 4, 8.5], [-44, 112, 7, 8.5], [-104, 104, 8, 8.5], [-126, 52, 6, 8.5], [-84, 14, 4, 8.5], [-86, -34, 2, 8.5],
+      [-126, -72, 0, 9], [-104, -124, 0, 9.5], [-50, -130, 0, 9.5],
+    ],
+    cuts: [{ from: 0.39, to: 0.512, half: 4, via: [[106, 72, 4.5]] }],
+    zips: [{ at: 0.06, lat: 4 }, { at: 0.335, lat: -3 }, { at: 0.585, lat: 0 }, { at: 0.94, lat: -4 }],
+    ramps: [{ at: 0.6, lat: 0, half: 5, rise: 2 }],
+    boxes: [0.045, 0.3, 0.55, 0.8],
+    looseRows: [{ at: 0.1, lat: -4 }, { at: 0.24, lat: 3 }, { at: 0.44, lat: -4 }, { at: 0.68, lat: 4 }, { at: 0.87, lat: -3 }],
+    rollers: [{ at: 0.21, period: 4.4 }, { at: 0.75, period: 5.2 }],
+  },
+  {
+    id: 'canyon',
+    name: 'Denim Canyon',
+    note: 'Big drops, brave jumps, a rivet-studded sunset',
+    mood: 'sunset',
+    points: [
+      [-128, -40, 0, 10], [-130, 20, 0, 10], [-116, 80, 3, 9], [-66, 112, 8, 9], [-14, 92, 12, 8.5], [8, 44, 14, 8.5],
+      [48, 22, 13, 8.5], [84, 54, 10, 8.5], [82, 110, 7, 9], [122, 142, 5, 9], [166, 112, 4, 9], [164, 46, 6, 9],
+      [140, -14, 9, 8.5], [150, -74, 10, 8.5], [112, -118, 7, 9], [52, -106, 3, 9], [14, -62, 2, 8.5], [-34, -52, 3, 8.5],
+      [-56, -98, 3, 8.5], [-102, -106, 1, 9.5],
+    ],
+    cuts: [{ from: 0.372, to: 0.478, half: 4.2, via: [[98, 104, 7.4], [124, 116, 5.8]] }],
+    zips: [{ at: 0.05, lat: 0 }, { at: 0.27, lat: -4 }, { at: 0.56, lat: 3 }, { at: 0.73, lat: 0 }],
+    ramps: [{ at: 0.075, lat: 0, half: 6, rise: 2.2 }, { at: 0.75, lat: 0, half: 5.5, rise: 2.2 }],
+    boxes: [0.12, 0.33, 0.6, 0.85],
+    looseRows: [{ at: 0.16, lat: 4 }, { at: 0.3, lat: 3 }, { at: 0.47, lat: -4 }, { at: 0.65, lat: -4 }, { at: 0.93, lat: 4 }],
+    rollers: [{ at: 0.645, period: 4.8 }],
+  },
+];
