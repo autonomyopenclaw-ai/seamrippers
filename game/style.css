@@ -73,6 +73,8 @@ canvas { display: block; }
 #call.show { opacity: 1; animation: pop .32s cubic-bezier(.2,1.7,.4,1); }
 #call.finish { top: 12px; font-size: 98px; }
 #item[hidden] { display: none; }
+#tip { left: 50%; bottom: 132px; transform: translateX(-50%); white-space: nowrap; padding: 9px 24px; border-radius: 16px; background: var(--cream); color: var(--ink); font-size: 22px; outline: 3px dashed #d98a9c; outline-offset: -7px; }
+#tip:empty { display: none; }
 #call.go { color: #7dffa6; } #call.bad { color: #ff7d92; } #call.hot { color: #ff9f45; }
 @keyframes pop { 0% { transform: scale(.3) rotate(-5deg); } }
 

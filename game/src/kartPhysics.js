@@ -2,7 +2,6 @@
 // felt that drags, pins that fence, and hits that spin you exactly once.
 import { BOOST, DRIFT, DRIVE, LOOSE, OFFROAD, SPIN, THREAD } from './config.js';
 import { clamp, lerp, wrapAngle } from './random.js';
-import { VERGE } from './track.js';
 
 export function createKart(racer, index) {
   return {
@@ -252,5 +251,3 @@ export function bumpKarts(karts, emit) {
     }
   }
 }
-
-export { VERGE };

@@ -13,9 +13,11 @@ export function clock(seconds) {
 }
 
 export class Hud {
-  constructor(race, portraits) {
+  /** coach, when given, whispers first-race lessons along the bottom of the screen. */
+  constructor(race, portraits, coach = null) {
     this.race = race;
     this.portraits = portraits;
+    this.coach = coach;
     this.itemCanvas = $('item-art');
     this.map = $('minimap');
     this.lines = $('speedlines');
@@ -96,6 +98,8 @@ export class Hud {
     $('thread').classList.toggle('on', kart.onThread);
     $('warn').classList.toggle('on', kart.warned > 0);
     $('wrong').classList.toggle('on', kart.wrongWay > 0.8);
+    const advice = this.coach?.step(kart, dt) ?? '';
+    if ($('tip').textContent !== advice) $('tip').textContent = advice;
     this.stepItem(kart);
     this.stepOrder();
     this.drawMap(kart);

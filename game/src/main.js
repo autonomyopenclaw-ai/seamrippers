@@ -1,6 +1,7 @@
 // Boots the game and runs the clock: which screen is up, which race is on, and fixed steps between frames.
 import * as THREE from '../vendor/three.module.min.js';
 import { Sound } from './audio.js';
+import { Coach } from './coach.js';
 import { LAPS, LEVELS, STEP } from './config.js';
 import { GhostRecorder } from './ghost.js';
 import { GrandPrix } from './grandPrix.js';
@@ -55,7 +56,8 @@ function stage({ trackId, player, level = choice.level, seed = Math.floor(Math.r
   game?.view.dispose();
   const race = new Race({ track: trackFor(trackId), racers: RACERS, playerId: player, level: LEVELS.find((l) => l.id === level), seed, solo, laps: player ? LAPS : 99 });
   const view = new RaceView(renderer, race);
-  const hud = player ? new Hud(race, portraits.face) : null;
+  const coach = query.has('shot') ? null : new Coach(race);
+  const hud = player ? new Hud(race, portraits.face, coach) : null;
   race.listeners.push((kind, ...args) => player && sound.onEvent(kind, ...args));
   game = { race, view, hud, demo: !player, after: 0, ghost: null, beads: 0 };
   if (solo) {
