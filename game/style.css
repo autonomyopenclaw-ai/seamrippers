@@ -41,6 +41,8 @@ canvas { display: block; }
 #lap small { font-size: 36px; margin-right: 10px; color: var(--gold); letter-spacing: 0; }
 #lap i { font-style: normal; font-size: 50px; }
 #time { font-size: 32px; margin-top: 4px; font-variant-numeric: tabular-nums; }
+#gap { display: inline-block; margin-top: 9px; padding: 3px 13px; border-radius: 14px; font-size: 18px; background: rgba(35,20,60,.78); border-right: 7px solid var(--c); font-variant-numeric: tabular-nums; }
+#gap[hidden] { display: none; }
 #minimap { right: 18px; bottom: 14px; width: 236px; height: 236px; filter: drop-shadow(0 3px 0 rgba(35,20,60,.35)); }
 #gauge { left: 26px; bottom: 24px; display: flex; align-items: center; gap: 16px; }
 #loose-wrap { display: flex; align-items: center; gap: 8px; padding: 6px 18px 6px 8px; border-radius: 34px; background: rgba(35,20,60,.78); }

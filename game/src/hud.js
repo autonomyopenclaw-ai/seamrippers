@@ -100,10 +100,24 @@ export class Hud {
     $('wrong').classList.toggle('on', kart.wrongWay > 0.8);
     const advice = this.coach?.step(kart, dt) ?? '';
     if ($('tip').textContent !== advice) $('tip').textContent = advice;
+    this.stepGap(kart);
     this.stepItem(kart);
     this.stepOrder();
     this.drawMap(kart);
     this.drawLines(kart);
+  }
+
+  /** Seconds to the kart you are chasing or, once you lead, to the one chasing you. */
+  stepGap(me) {
+    const { race } = this;
+    const leading = me.place === 1;
+    const rival = race.order[leading ? 1 : me.place - 2];
+    const el = $('gap');
+    el.hidden = !rival || race.time < 3 || me.finished;
+    if (el.hidden) return;
+    const seconds = Math.abs(rival.progress - me.progress) / Math.max(12, leading ? rival.speed : me.speed);
+    el.style.setProperty('--c', rival.racer.body);
+    el.textContent = `${leading ? '+' : '-'}${seconds.toFixed(1)}s ${rival.racer.name}`;
   }
 
   stepBeads() {
