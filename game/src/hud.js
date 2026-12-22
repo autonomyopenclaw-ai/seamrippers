@@ -117,7 +117,7 @@ export class Hud {
     if (el.hidden) return;
     const seconds = Math.abs(rival.progress - me.progress) / Math.max(12, leading ? rival.speed : me.speed);
     el.style.setProperty('--c', rival.racer.body);
-    el.textContent = `${leading ? '+' : '-'}${seconds.toFixed(1)}s ${rival.racer.name}`;
+    el.textContent = seconds < 0.1 ? `Level with ${rival.racer.name}` : `${leading ? '+' : '-'}${seconds.toFixed(1)}s ${rival.racer.name}`;
   }
 
   stepBeads() {
